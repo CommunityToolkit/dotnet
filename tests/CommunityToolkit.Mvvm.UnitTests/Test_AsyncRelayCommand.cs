@@ -67,6 +67,38 @@ public class Test_AsyncRelayCommand
     }
 
     [TestMethod]
+    public async Task Test_AsyncRelayCommand_TaskCompletesDuringIsRunningNotification()
+    {
+        TaskCompletionSource<object?> taskSource = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource stopped = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        AsyncRelayCommand command = new(() => taskSource.Task);
+        List<bool> isRunningValues = new();
+
+        command.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AsyncRelayCommand.IsRunning))
+            {
+                isRunningValues.Add(command.IsRunning);
+
+                if (command.IsRunning)
+                {
+                    taskSource.SetResult(null);
+                }
+                else
+                {
+                    stopped.SetResult();
+                }
+            }
+        };
+
+        Task executionTask = command.ExecuteAsync(null);
+
+        await Task.WhenAll(executionTask, stopped.Task).WaitAsync(TimeSpan.FromSeconds(5));
+
+        CollectionAssert.AreEqual(new[] { true, false }, isRunningValues);
+    }
+
+    [TestMethod]
     public void Test_AsyncRelayCommand_WithCanExecuteFunctionTrue()
     {
         int ticks = 0;
