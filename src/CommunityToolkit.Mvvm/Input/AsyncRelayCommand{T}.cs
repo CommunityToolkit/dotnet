@@ -188,12 +188,12 @@ public sealed partial class AsyncRelayCommand<T> : IAsyncRelayCommand<T>, ICance
                 return;
             }
 
+            bool isAlreadyCompletedOrNull = value?.IsCompleted ?? true;
+
             this.executionTask = value;
 
             PropertyChanged?.Invoke(this, AsyncRelayCommand.ExecutionTaskChangedEventArgs);
             PropertyChanged?.Invoke(this, AsyncRelayCommand.IsRunningChangedEventArgs);
-
-            bool isAlreadyCompletedOrNull = value?.IsCompleted ?? true;
 
             if (this.cancellationTokenSource is not null)
             {
