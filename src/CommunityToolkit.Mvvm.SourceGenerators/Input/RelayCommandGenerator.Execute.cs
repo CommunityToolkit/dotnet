@@ -556,6 +556,14 @@ partial class RelayCommandGenerator
                 methodSymbol.Parameters.Length == 1 &&
                 methodSymbol.Parameters[0] is IParameterSymbol { RefKind: RefKind.None, Type: { IsRefLikeType: false, TypeKind: not TypeKind.Pointer and not TypeKind.FunctionPointer } } parameter)
             {
+                // Optional command parameters are not supported, as generated commands always require the command parameter
+                if (parameter.IsOptional)
+                {
+                    diagnostics.Add(InvalidRelayCommandMethodWithOptionalParametersError, methodSymbol, methodSymbol.ContainingType, methodSymbol);
+
+                    goto Failure;
+                }
+
                 commandInterfaceType = "global::CommunityToolkit.Mvvm.Input.IRelayCommand";
                 commandClassType = "global::CommunityToolkit.Mvvm.Input.RelayCommand";
                 delegateType = "global::System.Action";
@@ -602,6 +610,13 @@ partial class RelayCommandGenerator
                     }
 
                     // Map <T, Task> to IAsyncRelayCommand<T>, AsyncRelayCommand<T>, Func<T, Task>
+                    if (singleParameter.IsOptional)
+                    {
+                        diagnostics.Add(InvalidRelayCommandMethodWithOptionalParametersError, methodSymbol, methodSymbol.ContainingType, methodSymbol);
+
+                        goto Failure;
+                    }
+
                     commandInterfaceType = "global::CommunityToolkit.Mvvm.Input.IAsyncRelayCommand";
                     commandClassType = "global::CommunityToolkit.Mvvm.Input.AsyncRelayCommand";
                     delegateType = "global::System.Func";
@@ -619,6 +634,13 @@ partial class RelayCommandGenerator
                     methodSymbol.Parameters[1] is IParameterSymbol { RefKind: RefKind.None, Type: { IsRefLikeType: false, TypeKind: not TypeKind.Pointer and not TypeKind.FunctionPointer } } secondParameter &&
                     secondParameter.Type.HasFullyQualifiedMetadataName("System.Threading.CancellationToken"))
                 {
+                    if (firstParameter.IsOptional)
+                    {
+                        diagnostics.Add(InvalidRelayCommandMethodWithOptionalParametersError, methodSymbol, methodSymbol.ContainingType, methodSymbol);
+
+                        goto Failure;
+                    }
+
                     commandInterfaceType = "global::CommunityToolkit.Mvvm.Input.IAsyncRelayCommand";
                     commandClassType = "global::CommunityToolkit.Mvvm.Input.AsyncRelayCommand";
                     delegateType = "global::System.Func";
@@ -633,6 +655,7 @@ partial class RelayCommandGenerator
 
             diagnostics.Add(InvalidRelayCommandMethodSignatureError, methodSymbol, methodSymbol.ContainingType, methodSymbol);
 
+            Failure:
             commandInterfaceType = null;
             commandClassType = null;
             delegateType = null;

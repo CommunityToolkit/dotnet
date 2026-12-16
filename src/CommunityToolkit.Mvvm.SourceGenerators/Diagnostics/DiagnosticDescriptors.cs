@@ -944,4 +944,21 @@ internal static class DiagnosticDescriptors
         isEnabledByDefault: true,
         description: "Semi-auto properties should be converted to partial properties using [ObservableProperty] when possible, which is recommended (doing so makes the code less verbose and results in more optimized code).",
         helpLinkUri: "https://aka.ms/mvvmtoolkit/errors/mvvmtk0056");
+
+    /// <summary>
+    /// Gets a <see cref="DiagnosticDescriptor"/> indicating when an annotated method to generate a command for has an optional parameter
+    /// that would be used as the command parameter.
+    /// <para>
+    /// Format: <c>"The method {0}.{1} cannot be used to generate a command property, as its command parameter cannot have a default value (generated commands always require the command parameter to be passed in explicitly)"</c>.
+    /// </para>
+    /// </summary>
+    public static readonly DiagnosticDescriptor InvalidRelayCommandMethodWithOptionalParametersError = new DiagnosticDescriptor(
+        id: "MVVMTK0057",
+        title: "Invalid RelayCommand method with optional parameters",
+        messageFormat: "The method {0}.{1} cannot be used to generate a command property, as its command parameter cannot have a default value (generated commands always require the command parameter to be passed in explicitly)",
+        category: typeof(RelayCommandGenerator).FullName,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true,
+        description: "Cannot apply [RelayCommand] to methods with an optional parameter that would be used as the command parameter, as generated commands always require the command parameter and cannot use its default value.",
+        helpLinkUri: "https://aka.ms/mvvmtoolkit/errors/mvvmtk0057");
 }
