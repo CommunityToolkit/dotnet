@@ -1593,13 +1593,6 @@ partial class ObservablePropertyGenerator
         /// <returns>The type of a given property, when it can possibly be <see langword="null"/></returns>
         private static TypeSyntax GetPropertyTypeForOldValue(PropertyInfo propertyInfo)
         {
-            // For partial properties, the old value always matches the exact property type.
-            // See additional notes for this in the 'GetNullabilityInfo' method above.
-            if (propertyInfo.AnnotatedMemberKind is SyntaxKind.PropertyDeclaration)
-            {
-                return IdentifierName(propertyInfo.TypeNameWithNullabilityAnnotations);
-            }
-
             // Prepare the nullable type for the previous property value. This is needed because if the type is a reference
             // type, the previous value might be null even if the property type is not nullable, as the first invocation would
             // happen when the property is first set to some value that is not null (but the backing field would still be so).

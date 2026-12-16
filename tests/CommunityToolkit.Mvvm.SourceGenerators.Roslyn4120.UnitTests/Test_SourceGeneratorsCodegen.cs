@@ -681,7 +681,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -692,7 +692,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -700,7 +700,8 @@ partial class Test_SourceGeneratorsCodegen
         VerifyGenerateSources(source, new[] { new ObservablePropertyGenerator() }, LanguageVersion.Preview, ("MyApp.MyViewModel.g.cs", result));
     }
 
-[TestMethod]
+    // See https://github.com/CommunityToolkit/dotnet/issues/1109
+    [TestMethod]
     public void ObservablePropertyWithReferenceType_NotNullable_OnPartialProperty_WorksCorrectly()
     {
         string source = """
@@ -757,7 +758,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -768,7 +769,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -912,7 +913,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -923,7 +924,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -991,7 +992,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -1002,7 +1003,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -1046,7 +1047,7 @@ partial class Test_SourceGeneratorsCodegen
                         {
                             if (!global::System.Collections.Generic.EqualityComparer<string>.Default.Equals(field, value))
                             {
-                                string __oldValue = field;
+                                string? __oldValue = field;
                                 OnNameChanging(value);
                                 OnNameChanging(default, value);
                                 OnPropertyChanging(global::CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Name);
@@ -1069,7 +1070,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -1080,7 +1081,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -1150,7 +1151,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -1161,7 +1162,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
@@ -1207,7 +1208,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value being set.</param>
                     /// <remarks>This method is invoked right before the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanging(string oldValue, string newValue);
+                    partial void OnNameChanging(string? oldValue, string newValue);
                     /// <summary>Executes the logic for when <see cref="Name"/> just changed.</summary>
                     /// <param name="value">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
@@ -1218,7 +1219,7 @@ partial class Test_SourceGeneratorsCodegen
                     /// <param name="newValue">The new property value that was set.</param>
                     /// <remarks>This method is invoked right after the value of <see cref="Name"/> is changed.</remarks>
                     [global::System.CodeDom.Compiler.GeneratedCode("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", <ASSEMBLY_VERSION>)]
-                    partial void OnNameChanged(string oldValue, string newValue);
+                    partial void OnNameChanged(string? oldValue, string newValue);
                 }
             }
             """;
