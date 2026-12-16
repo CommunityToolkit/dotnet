@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using System.Xml.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -568,6 +569,22 @@ public partial class Test_RelayCommandAttribute
         Assert.IsTrue(model.DoSomething3Command.CanExecute((0, "Hello")));
     }
 
+    // See https://github.com/CommunityToolkit/dotnet/issues/1048
+    [TestMethod]
+    public void Test_RelayCommandAttribute_EnumCommandParameterWithUnderlyingType()
+    {
+        EnumViewModel model = new();
+        ICommand command = model.SetSortOrderCommand;
+
+        // Some UI frameworks (eg. UWP and WinUI XAML) pass enum command parameters as a boxed
+        // value of the underlying primitive type, instead of as a boxed value of the enum type.
+        Assert.IsTrue(command.CanExecute(1u));
+
+        command.Execute(1u);
+
+        Assert.AreEqual(SortOrder.Descending, model.CurrentSortOrder);
+    }
+
     [TestMethod]
     public void Test_RelayCommandAttribute_WithExplicitAttributesForFieldAndProperty()
     {
@@ -706,6 +723,23 @@ public partial class Test_RelayCommandAttribute
         [RelayCommand]
         private void Greet()
         {
+        }
+    }
+
+    public enum SortOrder : uint
+    {
+        Ascending,
+        Descending
+    }
+
+    public sealed partial class EnumViewModel
+    {
+        public SortOrder? CurrentSortOrder { get; private set; }
+
+        [RelayCommand]
+        private void SetSortOrder(SortOrder order)
+        {
+            CurrentSortOrder = order;
         }
     }
 

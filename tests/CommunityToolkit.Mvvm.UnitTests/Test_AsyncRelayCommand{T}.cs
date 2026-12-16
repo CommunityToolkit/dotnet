@@ -175,6 +175,30 @@ public class Test_AsyncRelayCommandOfT
         ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.Execute(3.14f), "parameter");
     }
 
+    // See https://github.com/CommunityToolkit/dotnet/issues/1048
+    [TestMethod]
+    public async Task Test_AsyncRelayCommandOfT_EnumWithUnderlyingTypeArgument()
+    {
+        SortOrder? order = null;
+
+        AsyncRelayCommand<SortOrder>? command = new(o =>
+        {
+            order = o;
+
+            return Task.CompletedTask;
+        }, o => o == SortOrder.Descending);
+
+        Assert.IsTrue(command.CanExecute((object)1u));
+        Assert.IsFalse(command.CanExecute((object)0u));
+
+        ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.CanExecute(1), "parameter");
+        ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.Execute(1), "parameter");
+
+        await command.ExecuteAsync((object)1u);
+
+        Assert.AreEqual(SortOrder.Descending, order);
+    }
+
     [TestMethod]
     public async Task Test_AsyncRelayCommandOfT_WithCancellation()
     {
@@ -603,5 +627,11 @@ public class Test_AsyncRelayCommandOfT
         Assert.AreSame(EventArgs.Empty, cancelCommandCanExecuteChangedArgs[1].Args);
         Assert.IsFalse(command.CanBeCanceled);
         Assert.IsTrue(command.IsCancellationRequested);
+    }
+
+    public enum SortOrder : uint
+    {
+        Ascending,
+        Descending
     }
 }

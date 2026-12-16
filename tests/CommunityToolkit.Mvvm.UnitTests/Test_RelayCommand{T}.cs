@@ -107,4 +107,43 @@ public class Test_RelayCommandOfT
         ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.Execute("Hello"), "parameter");
         ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.Execute(3.14f), "parameter");
     }
+
+    // See https://github.com/CommunityToolkit/dotnet/issues/1048
+    [TestMethod]
+    public void Test_RelayCommandOfT_EnumWithUnderlyingTypeArgument()
+    {
+        SortOrder? order = null;
+
+        RelayCommand<SortOrder>? command = new(o => order = o, o => o == SortOrder.Descending);
+
+        // Some UI frameworks (eg. UWP and WinUI XAML) pass enum command parameters as a boxed
+        // value of the underlying primitive type, instead of as a boxed value of the enum type.
+        Assert.IsTrue(command.CanExecute((object)1u));
+        Assert.IsFalse(command.CanExecute((object)0u));
+
+        // Boxed enum values keep working as usual
+        Assert.IsTrue(command.CanExecute((object)SortOrder.Descending));
+        Assert.IsFalse(command.CanExecute((object)SortOrder.Ascending));
+
+        // Other value types are still rejected (int is not the underlying type of SortOrder)
+        ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.CanExecute(1), "parameter");
+        ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.CanExecute("Descending"), "parameter");
+        ExceptionHelper.ThrowsArgumentExceptionWithParameterName(() => command.Execute(1), "parameter");
+
+        command.Execute((object)1u);
+
+        Assert.AreEqual(SortOrder.Descending, order);
+
+        RelayCommand<SortOrder?>? nullableCommand = new(_ => { });
+
+        Assert.IsTrue(nullableCommand.CanExecute(null));
+        Assert.IsTrue(nullableCommand.CanExecute((object)1u));
+        Assert.IsTrue(nullableCommand.CanExecute((object)SortOrder.Ascending));
+    }
+
+    public enum SortOrder : uint
+    {
+        Ascending,
+        Descending
+    }
 }
