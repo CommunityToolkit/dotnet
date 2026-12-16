@@ -484,7 +484,12 @@ partial class ObservablePropertyGenerator
             // Validates a property name using existing properties
             bool IsPropertyNameValid(string propertyName)
             {
-                return memberSymbol.ContainingType.GetAllMembers(propertyName).OfType<IPropertySymbol>().Any();
+                // Valid target properties are those declared in the type hierarchy, as well as properties from
+                // implemented interfaces. The latter are needed to also match explicit interface implementations,
+                // which are not accessible through their simple name from the containing type.
+                return
+                    memberSymbol.ContainingType.GetAllMembers(propertyName).OfType<IPropertySymbol>().Any() ||
+                    memberSymbol.ContainingType.AllInterfaces.Any(interfaceSymbol => interfaceSymbol.GetMembers(propertyName).OfType<IPropertySymbol>().Any());
             }
 
             // Validate a property name including generated properties too

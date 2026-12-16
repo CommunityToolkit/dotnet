@@ -806,6 +806,33 @@ public partial class Test_SourceGeneratorsDiagnostics
     }
 
     [TestMethod]
+    public void NotifyPropertyChangedFor_ExplicitInterfaceImplementation()
+    {
+        string source = """
+            using CommunityToolkit.Mvvm.ComponentModel;
+
+            namespace MyApp
+            {
+                public interface IMenuItem
+                {
+                    bool Enabled { get; }
+                }
+
+                public partial class MenuItem : ObservableObject, IMenuItem
+                {
+                    [ObservableProperty]
+                    [NotifyPropertyChangedFor(nameof(IMenuItem.Enabled))]
+                    private int valueThatAffectsEnabled;
+
+                    bool IMenuItem.Enabled => ValueThatAffectsEnabled > 0;
+                }
+            }
+            """;
+
+        VerifyGeneratedDiagnostics<ObservablePropertyGenerator>(source);
+    }
+
+    [TestMethod]
     public void NotifyCanExecuteChangedForInvalidTargetError_Null()
     {
         string source = """
