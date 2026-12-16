@@ -143,6 +143,25 @@ public sealed partial class RelayCommand<T> : IRelayCommand<T>
             return true;
         }
 
+        // If T is an enum type (or a nullable enum type), also accept a boxed value of its
+        // underlying primitive type. Some UI frameworks (eg. UWP and WinUI XAML) pass enum
+        // command parameters as the underlying type, rather than as the enum type itself.
+        // See https://github.com/microsoft/microsoft-ui-xaml/issues/7633.
+        if (parameter is not null)
+        {
+            Type type = typeof(T);
+            Type? enumType = type.IsEnum ? type : Nullable.GetUnderlyingType(type);
+
+            if (enumType is not null &&
+                enumType.IsEnum &&
+                parameter.GetType() == Enum.GetUnderlyingType(enumType))
+            {
+                result = (T)Enum.ToObject(enumType, parameter);
+
+                return true;
+            }
+        }
+
         result = default;
 
         return false;
