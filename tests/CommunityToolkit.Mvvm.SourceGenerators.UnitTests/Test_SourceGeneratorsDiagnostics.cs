@@ -664,6 +664,81 @@ public partial class Test_SourceGeneratorsDiagnostics
     }
 
     [TestMethod]
+    public void InvalidRelayCommandMethodWithOptionalParameter_SynchronousMethod()
+    {
+        string source = """
+            using CommunityToolkit.Mvvm.Input;
+
+            namespace MyApp
+            {
+                public partial class SampleViewModel
+                {
+                    [RelayCommand]
+                    private void GreetUser(bool optional = false)
+                    {
+                    }
+                }
+            }
+            """;
+
+        VerifyGeneratedDiagnostics<RelayCommandGenerator>(source, "MVVMTK0057");
+    }
+
+    [TestMethod]
+    public void InvalidRelayCommandMethodWithOptionalParameter_AsynchronousMethodWithCancellationToken()
+    {
+        string source = """
+            using System.Threading;
+            using System.Threading.Tasks;
+            using CommunityToolkit.Mvvm.Input;
+
+            namespace MyApp
+            {
+                public partial class SampleViewModel
+                {
+                    [RelayCommand]
+                    private async Task SomeCommandAsync(bool optional = false, CancellationToken cancellationToken = default)
+                    {
+                        await Task.CompletedTask;
+                    }
+                }
+            }
+            """;
+
+        VerifyGeneratedDiagnostics<RelayCommandGenerator>(source, "MVVMTK0057");
+    }
+
+    [TestMethod]
+    public void ValidRelayCommandMethodWithOptionalCancellationToken()
+    {
+        string source = """
+            using System.Threading;
+            using System.Threading.Tasks;
+            using CommunityToolkit.Mvvm.Input;
+
+            namespace MyApp
+            {
+                public partial class SampleViewModel
+                {
+                    [RelayCommand]
+                    private async Task DoWorkAsync(CancellationToken cancellationToken = default)
+                    {
+                        await Task.CompletedTask;
+                    }
+
+                    [RelayCommand]
+                    private async Task DoMoreWorkAsync(bool value, CancellationToken cancellationToken = default)
+                    {
+                        await Task.CompletedTask;
+                    }
+                }
+            }
+            """;
+
+        VerifyGeneratedDiagnostics<RelayCommandGenerator>(source);
+    }
+
+    [TestMethod]
     public async Task NameCollisionForGeneratedObservableProperty_PascalCaseField_Warns()
     {
         string source = """
