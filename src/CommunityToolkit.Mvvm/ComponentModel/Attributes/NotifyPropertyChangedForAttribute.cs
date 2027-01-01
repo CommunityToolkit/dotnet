@@ -49,7 +49,7 @@ namespace CommunityToolkit.Mvvm.ComponentModel;
 ///             if (!EqualityComparer&lt;string&gt;.Default.Equals(field, value))
 ///             {
 ///                 OnPropertyChanging(nameof(Name));
-///                 OnPropertyChanged(nameof(FullName));
+///                 OnPropertyChanging(nameof(FullName));
 ///                 
 ///                 field = value;
 ///                 
@@ -67,7 +67,7 @@ namespace CommunityToolkit.Mvvm.ComponentModel;
 ///             if (!EqualityComparer&lt;string&gt;.Default.Equals(field, value))
 ///             {
 ///                 OnPropertyChanging(nameof(Surname));
-///                 OnPropertyChanged(nameof(FullName));
+///                 OnPropertyChanging(nameof(FullName));
 ///                 
 ///                 field = value;
 ///                 
